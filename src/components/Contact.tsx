@@ -40,7 +40,7 @@ const Contact: React.FC = () => {
 
   return (
     <Slide
-      index={5}
+      index={6}
       kicker="Contact & opportunités"
       title={
         <>

@@ -23,6 +23,7 @@ export const SLIDES = [
   { id: 'experience', label: 'Parcours' },
   { id: 'projects', label: 'Projets' },
   { id: 'skills', label: 'Compétences' },
+  { id: 'certifications', label: 'Certificats' },
   { id: 'contact', label: 'Contact' },
 ] as const;
 
@@ -390,5 +391,51 @@ export const PILLARS = [
   {
     title: 'IA appliquée',
     text: 'Agents LLM avec appels d’outils, streaming et assistants intégrés à des produits réels.',
+  },
+];
+
+export interface Certification {
+  id: string;
+  title: string;
+  level: string;
+  issuer: string;
+  date: string;
+  credentialId: string;
+  verifyUrl: string;
+  image: string;
+  pdf: string;
+  accent: ProjectAccent;
+  skills: string[];
+  summary: string;
+}
+
+export const CERTIFICATIONS: Certification[] = [
+  {
+    id: 'hr-problem-solving',
+    title: 'Problem Solving',
+    level: 'Intermediate',
+    issuer: 'HackerRank',
+    date: '01 déc. 2026',
+    credentialId: 'EF76B5BC073D',
+    verifyUrl: 'https://www.hackerrank.com/certificates/ef76b5bc073d',
+    image: '/certificates/hackerrank-problem-solving-intermediate.jpg',
+    pdf: '/certificates/hackerrank-problem-solving-intermediate.pdf',
+    accent: 'lime',
+    skills: ['Algorithmique', 'Structures de données', 'Complexité'],
+    summary: 'Test de certification chronométré : résolution d’algorithmes et choix des structures de données adaptées.',
+  },
+  {
+    id: 'hr-sql-advanced',
+    title: 'SQL',
+    level: 'Advanced',
+    issuer: 'HackerRank',
+    date: '30 nov. 2026',
+    credentialId: '24B1EE60FA87',
+    verifyUrl: 'https://www.hackerrank.com/certificates/24b1ee60fa87',
+    image: '/certificates/hackerrank-sql-advanced.jpg',
+    pdf: '/certificates/hackerrank-sql-advanced.pdf',
+    accent: 'cyan',
+    skills: ['Jointures', 'Sous-requêtes', 'Fonctions de fenêtrage'],
+    summary: 'Test de certification niveau avancé : requêtes complexes, agrégations et optimisation SQL.',
   },
 ];

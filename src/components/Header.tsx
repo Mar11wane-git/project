@@ -77,7 +77,7 @@ const Header: React.FC<HeaderProps> = ({ active, goTo, onOpenCV }) => {
             </span>
           </button>
 
-          <nav className="ml-auto hidden items-center gap-1 lg:flex" aria-label="Diapositives">
+          <nav className="ml-auto hidden items-center gap-1 xl:flex" aria-label="Diapositives">
             {SLIDES.map((s, i) => (
               <button
                 key={s.id}
@@ -98,7 +98,7 @@ const Header: React.FC<HeaderProps> = ({ active, goTo, onOpenCV }) => {
             ))}
           </nav>
 
-          <div className="ml-auto flex items-center gap-2 lg:ml-4">
+          <div className="ml-auto flex items-center gap-2 xl:ml-4">
             {canFullscreen && (
               <button
                 onClick={toggleFullscreen}
@@ -118,7 +118,7 @@ const Header: React.FC<HeaderProps> = ({ active, goTo, onOpenCV }) => {
             </button>
             <button
               onClick={() => setOpen((v) => !v)}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-line text-ink lg:hidden"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-line text-ink xl:hidden"
               aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
               aria-expanded={open}
             >
@@ -130,7 +130,7 @@ const Header: React.FC<HeaderProps> = ({ active, goTo, onOpenCV }) => {
 
       {/* mobile menu: slides shown as a 3D stack */}
       <div
-        className={`fixed inset-0 z-30 bg-[rgba(14,18,15,0.98)] transition-opacity duration-300 lg:hidden ${
+        className={`fixed inset-0 z-30 bg-[rgba(14,18,15,0.98)] transition-opacity duration-300 xl:hidden ${
           open ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
         onClick={() => setOpen(false)}
