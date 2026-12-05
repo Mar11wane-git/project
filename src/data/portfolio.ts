@@ -399,9 +399,11 @@ export interface Certification {
   title: string;
   level: string;
   issuer: string;
+  kind: string;
   date: string;
-  credentialId: string;
+  credentialId?: string;
   verifyUrl: string;
+  verifyLabel: string;
   image: string;
   pdf: string;
   accent: ProjectAccent;
@@ -409,33 +411,86 @@ export interface Certification {
   summary: string;
 }
 
+const hackerrank = (id: string) => `https://www.hackerrank.com/certificates/${id.toLowerCase()}`;
+
 export const CERTIFICATIONS: Certification[] = [
+  {
+    id: 'hr-frontend-react',
+    title: 'Frontend Developer',
+    level: 'React',
+    issuer: 'HackerRank',
+    kind: 'Certification de rôle',
+    date: '02 déc. 2026',
+    credentialId: 'C53E8312476C',
+    verifyUrl: hackerrank('C53E8312476C'),
+    verifyLabel: 'HackerRank',
+    image: '/certificates/hackerrank-frontend-developer-react.jpg',
+    pdf: '/certificates/hackerrank-frontend-developer-react.pdf',
+    accent: 'cyan',
+    skills: ['React', 'Composants & Hooks', 'État & formulaires'],
+    summary: 'Certification de rôle : construction d’interfaces React fonctionnelles et testées, en conditions réelles.',
+  },
+  {
+    id: 'hr-javascript',
+    title: 'JavaScript',
+    level: 'Intermediate',
+    issuer: 'HackerRank',
+    kind: 'Certification de compétence',
+    date: '02 déc. 2026',
+    credentialId: '7AB3B6285B32',
+    verifyUrl: hackerrank('7AB3B6285B32'),
+    verifyLabel: 'HackerRank',
+    image: '/certificates/hackerrank-javascript-intermediate.jpg',
+    pdf: '/certificates/hackerrank-javascript-intermediate.pdf',
+    accent: 'amber',
+    skills: ['ES6+', 'Asynchrone / Promises', 'Closures'],
+    summary: 'Test chronométré : JavaScript moderne, programmation asynchrone et manipulation de données.',
+  },
   {
     id: 'hr-problem-solving',
     title: 'Problem Solving',
     level: 'Intermediate',
     issuer: 'HackerRank',
+    kind: 'Certification de compétence',
     date: '01 déc. 2026',
     credentialId: 'EF76B5BC073D',
-    verifyUrl: 'https://www.hackerrank.com/certificates/ef76b5bc073d',
+    verifyUrl: hackerrank('EF76B5BC073D'),
+    verifyLabel: 'HackerRank',
     image: '/certificates/hackerrank-problem-solving-intermediate.jpg',
     pdf: '/certificates/hackerrank-problem-solving-intermediate.pdf',
     accent: 'lime',
     skills: ['Algorithmique', 'Structures de données', 'Complexité'],
-    summary: 'Test de certification chronométré : résolution d’algorithmes et choix des structures de données adaptées.',
+    summary: 'Test chronométré : résolution d’algorithmes et choix des structures de données adaptées.',
   },
   {
     id: 'hr-sql-advanced',
     title: 'SQL',
     level: 'Advanced',
     issuer: 'HackerRank',
+    kind: 'Certification de compétence',
     date: '30 nov. 2026',
     credentialId: '24B1EE60FA87',
-    verifyUrl: 'https://www.hackerrank.com/certificates/24b1ee60fa87',
+    verifyUrl: hackerrank('24B1EE60FA87'),
+    verifyLabel: 'HackerRank',
     image: '/certificates/hackerrank-sql-advanced.jpg',
     pdf: '/certificates/hackerrank-sql-advanced.pdf',
-    accent: 'cyan',
+    accent: 'emerald',
     skills: ['Jointures', 'Sous-requêtes', 'Fonctions de fenêtrage'],
-    summary: 'Test de certification niveau avancé : requêtes complexes, agrégations et optimisation SQL.',
+    summary: 'Niveau avancé : requêtes complexes, agrégations et optimisation SQL.',
+  },
+  {
+    id: 'cisco-data-science',
+    title: 'Data Science Essentials',
+    level: 'Python',
+    issuer: 'Cisco Networking Academy',
+    kind: 'Badge Credly vérifié',
+    date: '13 nov. 2026',
+    verifyUrl: 'https://www.credly.com/badges/7bb1623a-9cec-46ef-a707-4ee0ec347834',
+    verifyLabel: 'Credly',
+    image: '/certificates/cisco-data-science-essentials-python.jpg',
+    pdf: '/certificates/cisco-data-science-essentials-python.pdf',
+    accent: 'violet',
+    skills: ['Pandas', 'Matplotlib', 'Régression linéaire'],
+    summary: 'Nettoyage et analyse de données avec Pandas, visualisation Matplotlib et tests d’hypothèses.',
   },
 ];

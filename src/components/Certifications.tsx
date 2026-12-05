@@ -68,8 +68,9 @@ const CertCard: React.FC<{ c: Certification; onOpen: () => void }> = ({ c, onOpe
         {/* text */}
         <div className="flex flex-1 flex-col p-5 sm:p-6">
           <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider" style={{ color: a.c }}>
-            <Award size={13} /> {c.issuer}
+            <Award size={13} className="shrink-0" /> <span className="truncate">{c.issuer}</span>
           </div>
+          <span className="mt-1 font-mono text-[10px] uppercase tracking-wider text-muted">{c.kind}</span>
           <h3 className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-2xl font-bold text-ink">
             {c.title}
             <span className="rounded-md px-2 py-0.5 font-mono text-xs font-semibold" style={{ background: a.soft, color: a.c }}>
@@ -86,7 +87,8 @@ const CertCard: React.FC<{ c: Certification; onOpen: () => void }> = ({ c, onOpe
             ))}
           </div>
 
-          <dl className="mt-5 grid grid-cols-2 gap-3 rounded-2xl border border-line bg-[rgba(10,13,11,0.5)] p-3.5 text-sm">
+          <div className="h-5 shrink-0" aria-hidden />
+          <dl className="mt-auto grid grid-cols-2 gap-3 rounded-2xl border border-line bg-[rgba(10,13,11,0.5)] p-3.5 text-sm">
             <div>
               <dt className="font-mono text-[10px] uppercase tracking-wider text-muted">Obtenu le</dt>
               <dd className="mt-0.5 flex items-center gap-1.5 text-ink">
@@ -94,12 +96,12 @@ const CertCard: React.FC<{ c: Certification; onOpen: () => void }> = ({ c, onOpe
               </dd>
             </div>
             <div>
-              <dt className="font-mono text-[10px] uppercase tracking-wider text-muted">ID</dt>
-              <dd className="mt-0.5 font-mono text-[13px] text-ink">{c.credentialId}</dd>
+              <dt className="font-mono text-[10px] uppercase tracking-wider text-muted">{c.credentialId ? 'ID' : 'Vérifiable sur'}</dt>
+              <dd className="mt-0.5 font-mono text-[13px] text-ink">{c.credentialId ?? c.verifyLabel}</dd>
             </div>
           </dl>
 
-          <div className="mt-auto flex flex-wrap gap-3 pt-5">
+          <div className="flex flex-wrap gap-3 pt-5">
             <button
               type="button"
               onClick={onOpen}
@@ -174,7 +176,7 @@ const CertViewer: React.FC<{ c: Certification; onClose: () => void; onPrev: () =
                 {c.title} ({c.level}) — {c.issuer}
               </h3>
               <p className="truncate font-mono text-[11px] text-muted">
-                {c.date} · ID {c.credentialId}
+                {c.date} · {c.credentialId ? `ID ${c.credentialId}` : c.kind}
               </p>
             </div>
           </div>
@@ -186,7 +188,7 @@ const CertViewer: React.FC<{ c: Certification; onClose: () => void; onPrev: () =
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors"
               style={{ color: a.c, background: a.soft, borderColor: `${a.c}55` }}
-              title="Vérifier sur HackerRank"
+              title={`Vérifier sur ${c.verifyLabel}`}
             >
               <BadgeCheck size={14} />
               <span className="hidden sm:inline">Vérifier</span>
@@ -254,9 +256,15 @@ const Certifications: React.FC = () => {
         </>
       }
     >
-      <div className="grid gap-6 md:grid-cols-2">
+      {/* flex-wrap + centered rows: an incomplete last row stays centered */}
+      <div className="flex flex-wrap justify-center gap-6">
         {CERTIFICATIONS.map((c, i) => (
-          <Reveal key={c.id} effect={i % 2 === 0 ? 'left' : 'right'} delay={i * 90} className="h-full">
+          <Reveal
+            key={c.id}
+            effect={(['left', 'rise', 'right'] as const)[i % 3]}
+            delay={(i % 3) * 90}
+            className="w-full md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]"
+          >
             <CertCard c={c} onOpen={() => setOpen(i)} />
           </Reveal>
         ))}
