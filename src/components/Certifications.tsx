@@ -248,7 +248,7 @@ const Certifications: React.FC = () => {
 
   return (
     <Slide
-      index={5}
+      index={4}
       kicker="Certifications"
       title={
         <>

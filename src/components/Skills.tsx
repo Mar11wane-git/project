@@ -77,7 +77,7 @@ const FlipCard: React.FC<{ g: SkillGroup; color: string }> = ({ g, color }) => {
 
 const Skills: React.FC = () => (
   <Slide
-    index={4}
+    index={5}
     kicker="Compétences techniques"
     title={
       <>

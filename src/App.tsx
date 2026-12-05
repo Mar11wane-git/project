@@ -30,8 +30,8 @@ function App() {
         <About />
         <Experience />
         <Projects />
-        <Skills />
         <Certifications />
+        <Skills />
         <Contact />
       </main>
 
